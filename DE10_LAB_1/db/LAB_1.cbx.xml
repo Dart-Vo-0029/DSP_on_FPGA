@@ -1,0 +1,9 @@
+<?xml version="1.0" ?>
+<LOG_ROOT>
+	<PROJECT NAME="LAB_1">
+		<CBX_INST_ENTRY INSTANCE_NAME="|LAB_1|clk_div:clk_conf|lpm_divide:Div0" CBX_FILE_NAME="lpm_divide_9dm.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|LAB_1|clk_div:clk_conf|lpm_divide:Div1" CBX_FILE_NAME="lpm_divide_3dm.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|LAB_1|clk_div:clk_conf|lpm_divide:Div2" CBX_FILE_NAME="lpm_divide_adm.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|LAB_1|clk_div:clk_conf|lpm_divide:Div3" CBX_FILE_NAME="lpm_divide_6dm.tdf"/>
+	</PROJECT>
+</LOG_ROOT>

@@ -1,0 +1,850 @@
+Analysis & Synthesis report for LAB_1
+Sun Oct 19 18:48:11 2025
+Quartus II 64-Bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. Analysis & Synthesis DSP Block Usage Summary
+  9. State Machine - |LAB_1|i2c_config:inst_i2c|control_state
+ 10. Logic Cells Representing Combinational Loops
+ 11. Registers Removed During Synthesis
+ 12. Removed Registers Triggering Further Register Optimizations
+ 13. General Register Statistics
+ 14. Inverted Register Statistics
+ 15. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 16. Parameter Settings for User Entity Instance: i2c_config:inst_i2c
+ 17. Parameter Settings for User Entity Instance: i2c_config:inst_i2c|i2c_master:control
+ 18. Parameter Settings for Inferred Entity Instance: clk_div:clk_conf|lpm_divide:Div0
+ 19. Parameter Settings for Inferred Entity Instance: clk_div:clk_conf|lpm_divide:Div1
+ 20. Parameter Settings for Inferred Entity Instance: clk_div:clk_conf|lpm_divide:Div2
+ 21. Parameter Settings for Inferred Entity Instance: clk_div:clk_conf|lpm_divide:Div3
+ 22. Port Connectivity Checks: "add_signal:inst_add"
+ 23. Port Connectivity Checks: "piso_converter:inst_piso"
+ 24. Port Connectivity Checks: "Hex_display:inst_hexsq"
+ 25. Port Connectivity Checks: "ecg_wave:ecg_blk"
+ 26. Port Connectivity Checks: "sine_wave:sine_blk"
+ 27. Port Connectivity Checks: "sawtooth_wave:sawtooth_blk"
+ 28. Port Connectivity Checks: "triangle_wave:triangle_blk"
+ 29. Port Connectivity Checks: "square_wave:square_blk"
+ 30. Elapsed Time Per Partition
+ 31. Analysis & Synthesis Messages
+ 32. Analysis & Synthesis Suppressed Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++---------------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                          ;
++-------------------------------------+-------------------------------------------------+
+; Analysis & Synthesis Status         ; Successful - Sun Oct 19 18:48:11 2025           ;
+; Quartus II 64-Bit Version           ; 13.0.1 Build 232 06/12/2013 SP 1 SJ Web Edition ;
+; Revision Name                       ; LAB_1                                           ;
+; Top-level Entity Name               ; LAB_1                                           ;
+; Family                              ; Cyclone V                                       ;
+; Logic utilization (in ALMs)         ; N/A                                             ;
+; Total registers                     ; 224                                             ;
+; Total pins                          ; 83                                              ;
+; Total virtual pins                  ; 0                                               ;
+; Total block memory bits             ; 0                                               ;
+; Total DSP Blocks                    ; 1                                               ;
+; Total HSSI RX PCSs                  ; 0                                               ;
+; Total HSSI PMA RX Deserializers     ; 0                                               ;
+; Total HSSI PMA RX ATT Deserializers ; 0                                               ;
+; Total HSSI TX PCSs                  ; 0                                               ;
+; Total HSSI PMA TX Serializers       ; 0                                               ;
+; Total HSSI PMA TX ATT Serializers   ; 0                                               ;
+; Total PLLs                          ; 0                                               ;
+; Total DLLs                          ; 0                                               ;
++-------------------------------------+-------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                             ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                                          ; Setting            ; Default Value      ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                                          ; 5CSXFC6D6F31C6     ;                    ;
+; Top-level entity name                                                           ; LAB_1              ; LAB_1              ;
+; Family name                                                                     ; Cyclone V          ; Cyclone IV GX      ;
+; Use smart compilation                                                           ; Off                ; Off                ;
+; Enable parallel Assembler and TimeQuest Timing Analyzer during compilation      ; On                 ; On                 ;
+; Enable compact report table                                                     ; Off                ; Off                ;
+; Restructure Multiplexers                                                        ; Auto               ; Auto               ;
+; MLAB Add Timing Constraints For Mixed-Port Feed-Through Mode Setting Don't Care ; Off                ; Off                ;
+; Create Debugging Nodes for IP Cores                                             ; Off                ; Off                ;
+; Preserve fewer node names                                                       ; On                 ; On                 ;
+; Disable OpenCore Plus hardware evaluation                                       ; Off                ; Off                ;
+; Verilog Version                                                                 ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                                    ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                                        ; Auto               ; Auto               ;
+; Safe State Machine                                                              ; Off                ; Off                ;
+; Extract Verilog State Machines                                                  ; On                 ; On                 ;
+; Extract VHDL State Machines                                                     ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                               ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                                      ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                                  ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                         ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                                       ; On                 ; On                 ;
+; Parallel Synthesis                                                              ; On                 ; On                 ;
+; DSP Block Balancing                                                             ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                                              ; On                 ; On                 ;
+; Power-Up Don't Care                                                             ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                                    ; Off                ; Off                ;
+; Remove Duplicate Registers                                                      ; On                 ; On                 ;
+; Ignore CARRY Buffers                                                            ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                                          ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                                           ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                       ; Off                ; Off                ;
+; Ignore LCELL Buffers                                                            ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                             ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                                  ; Off                ; Off                ;
+; Optimization Technique                                                          ; Balanced           ; Balanced           ;
+; Carry Chain Length                                                              ; 70                 ; 70                 ;
+; Auto Carry Chains                                                               ; On                 ; On                 ;
+; Auto Open-Drain Pins                                                            ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                           ; Off                ; Off                ;
+; Auto ROM Replacement                                                            ; On                 ; On                 ;
+; Auto RAM Replacement                                                            ; On                 ; On                 ;
+; Auto DSP Block Replacement                                                      ; On                 ; On                 ;
+; Auto Shift Register Replacement                                                 ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                                 ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                                   ; On                 ; On                 ;
+; Strict RAM Replacement                                                          ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                               ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                                          ; Off                ; Off                ;
+; Auto Resource Sharing                                                           ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                                   ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                             ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                               ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                         ; On                 ; On                 ;
+; Report Parameter Settings                                                       ; On                 ; On                 ;
+; Report Source Assignments                                                       ; On                 ; On                 ;
+; Report Connectivity Checks                                                      ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                              ; Off                ; Off                ;
+; Synchronization Register Chain Length                                           ; 3                  ; 3                  ;
+; PowerPlay Power Optimization                                                    ; Normal compilation ; Normal compilation ;
+; HDL message level                                                               ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                                 ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                        ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                              ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                       ; 100                ; 100                ;
+; Clock MUX Protection                                                            ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                                     ; Off                ; Off                ;
+; Block Design Naming                                                             ; Auto               ; Auto               ;
+; SDC constraint protection                                                       ; Off                ; Off                ;
+; Synthesis Effort                                                                ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal                    ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                            ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                                              ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                                     ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                                          ; On                 ; On                 ;
+; Synthesis Seed                                                                  ; 1                  ; 1                  ;
+; Automatic Parallel Synthesis                                                    ; Off                ; Off                ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 12          ;
+; Maximum allowed            ; 2           ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 2           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ; < 0.1%      ;
+;     Processors 3-12        ;   0.0%      ;
++----------------------------+-------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                                                     ;
++----------------------------------+-----------------+------------------------------+--------------------------------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                                                                 ; Library ;
++----------------------------------+-----------------+------------------------------+--------------------------------------------------------------------------------------------------------------+---------+
+; triangle_wave.v                  ; yes             ; User Verilog HDL File        ; E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/triangle_wave.v                                         ;         ;
+; square_wave.v                    ; yes             ; User Verilog HDL File        ; E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/square_wave.v                                           ;         ;
+; sine_wave.v                      ; yes             ; User Verilog HDL File        ; E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/sine_wave.v                                             ;         ;
+; sawtooth_wave.v                  ; yes             ; User Verilog HDL File        ; E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/sawtooth_wave.v                                         ;         ;
+; piso_converter.v                 ; yes             ; User Verilog HDL File        ; E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/piso_converter.v                                        ;         ;
+; noise_wave.v                     ; yes             ; User Verilog HDL File        ; E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/noise_wave.v                                            ;         ;
+; mulin_oneout.v                   ; yes             ; User Verilog HDL File        ; E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/mulin_oneout.v                                          ;         ;
+; i2c_master.v                     ; yes             ; User Verilog HDL File        ; E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/i2c_master.v                                            ;         ;
+; i2c_config.v                     ; yes             ; User Verilog HDL File        ; E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/i2c_config.v                                            ;         ;
+; Hex_display.v                    ; yes             ; User Verilog HDL File        ; E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/Hex_display.v                                           ;         ;
+; ecg_wave.v                       ; yes             ; User Verilog HDL File        ; E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/ecg_wave.v                                              ;         ;
+; clk_div.v                        ; yes             ; User Verilog HDL File        ; E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/clk_div.v                                               ;         ;
+; amp_mode.v                       ; yes             ; User Verilog HDL File        ; E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/amp_mode.v                                              ;         ;
+; add_signal.v                     ; yes             ; User Verilog HDL File        ; E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/add_signal.v                                            ;         ;
+; LAB_1.v                          ; yes             ; User Verilog HDL File        ; E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/LAB_1.v                                                 ;         ;
+; lpm_divide.tdf                   ; yes             ; Megafunction                 ; e:/hais_files/hk_251/dsp_fpga/quartus_version/quartus_on/quartus/libraries/megafunctions/lpm_divide.tdf      ;         ;
+; abs_divider.inc                  ; yes             ; Megafunction                 ; e:/hais_files/hk_251/dsp_fpga/quartus_version/quartus_on/quartus/libraries/megafunctions/abs_divider.inc     ;         ;
+; sign_div_unsign.inc              ; yes             ; Megafunction                 ; e:/hais_files/hk_251/dsp_fpga/quartus_version/quartus_on/quartus/libraries/megafunctions/sign_div_unsign.inc ;         ;
+; aglobal130.inc                   ; yes             ; Megafunction                 ; e:/hais_files/hk_251/dsp_fpga/quartus_version/quartus_on/quartus/libraries/megafunctions/aglobal130.inc      ;         ;
+; db/lpm_divide_9dm.tdf            ; yes             ; Auto-Generated Megafunction  ; E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/db/lpm_divide_9dm.tdf                                   ;         ;
+; db/sign_div_unsign_fnh.tdf       ; yes             ; Auto-Generated Megafunction  ; E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/db/sign_div_unsign_fnh.tdf                              ;         ;
+; db/alt_u_div_43f.tdf             ; yes             ; Auto-Generated Megafunction  ; E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/db/alt_u_div_43f.tdf                                    ;         ;
+; db/lpm_divide_3dm.tdf            ; yes             ; Auto-Generated Megafunction  ; E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/db/lpm_divide_3dm.tdf                                   ;         ;
+; db/sign_div_unsign_9nh.tdf       ; yes             ; Auto-Generated Megafunction  ; E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/db/sign_div_unsign_9nh.tdf                              ;         ;
+; db/alt_u_div_o2f.tdf             ; yes             ; Auto-Generated Megafunction  ; E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/db/alt_u_div_o2f.tdf                                    ;         ;
+; db/lpm_divide_adm.tdf            ; yes             ; Auto-Generated Megafunction  ; E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/db/lpm_divide_adm.tdf                                   ;         ;
+; db/sign_div_unsign_gnh.tdf       ; yes             ; Auto-Generated Megafunction  ; E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/db/sign_div_unsign_gnh.tdf                              ;         ;
+; db/alt_u_div_53f.tdf             ; yes             ; Auto-Generated Megafunction  ; E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/db/alt_u_div_53f.tdf                                    ;         ;
+; db/lpm_divide_6dm.tdf            ; yes             ; Auto-Generated Megafunction  ; E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/db/lpm_divide_6dm.tdf                                   ;         ;
+; db/sign_div_unsign_cnh.tdf       ; yes             ; Auto-Generated Megafunction  ; E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/db/sign_div_unsign_cnh.tdf                              ;         ;
+; db/alt_u_div_u2f.tdf             ; yes             ; Auto-Generated Megafunction  ; E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/db/alt_u_div_u2f.tdf                                    ;         ;
++----------------------------------+-----------------+------------------------------+--------------------------------------------------------------------------------------------------------------+---------+
+
+
++--------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                                    ;
++---------------------------------------------+----------------------------------+
+; Resource                                    ; Usage                            ;
++---------------------------------------------+----------------------------------+
+; Estimate of Logic utilization (ALMs needed) ; 1286                             ;
+;                                             ;                                  ;
+; Combinational ALUT usage for logic          ; 2417                             ;
+;     -- 7 input functions                    ; 8                                ;
+;     -- 6 input functions                    ; 143                              ;
+;     -- 5 input functions                    ; 335                              ;
+;     -- 4 input functions                    ; 596                              ;
+;     -- <=3 input functions                  ; 1335                             ;
+;                                             ;                                  ;
+; Dedicated logic registers                   ; 224                              ;
+;                                             ;                                  ;
+; I/O pins                                    ; 83                               ;
+; Total DSP Blocks                            ; 1                                ;
+; Maximum fan-out node                        ; clk_div:clk_conf|clk_counter[12] ;
+; Maximum fan-out                             ; 179                              ;
+; Total fan-out                               ; 9493                             ;
+; Average fan-out                             ; 3.38                             ;
++---------------------------------------------+----------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                          ;
++-------------------------------------------+-------------------+--------------+-------------------+------------+------+--------------+-------------------------------------------------------------------------------------------------------------------------+--------------+
+; Compilation Hierarchy Node                ; LC Combinationals ; LC Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                                     ; Library Name ;
++-------------------------------------------+-------------------+--------------+-------------------+------------+------+--------------+-------------------------------------------------------------------------------------------------------------------------+--------------+
+; |LAB_1                                    ; 2417 (1)          ; 224 (0)      ; 0                 ; 1          ; 83   ; 0            ; |LAB_1                                                                                                                  ; work         ;
+;    |Hex_display:inst_hexsq|               ; 31 (31)           ; 0 (0)        ; 0                 ; 0          ; 0    ; 0            ; |LAB_1|Hex_display:inst_hexsq                                                                                           ; work         ;
+;    |add_signal:inst_add|                  ; 16 (16)           ; 0 (0)        ; 0                 ; 0          ; 0    ; 0            ; |LAB_1|add_signal:inst_add                                                                                              ; work         ;
+;    |clk_div:clk_conf|                     ; 1981 (66)         ; 46 (46)      ; 0                 ; 1          ; 0    ; 0            ; |LAB_1|clk_div:clk_conf                                                                                                 ; work         ;
+;       |lpm_divide:Div0|                   ; 769 (0)           ; 0 (0)        ; 0                 ; 0          ; 0    ; 0            ; |LAB_1|clk_div:clk_conf|lpm_divide:Div0                                                                                 ; work         ;
+;          |lpm_divide_9dm:auto_generated|  ; 769 (0)           ; 0 (0)        ; 0                 ; 0          ; 0    ; 0            ; |LAB_1|clk_div:clk_conf|lpm_divide:Div0|lpm_divide_9dm:auto_generated                                                   ; work         ;
+;             |sign_div_unsign_fnh:divider| ; 769 (0)           ; 0 (0)        ; 0                 ; 0          ; 0    ; 0            ; |LAB_1|clk_div:clk_conf|lpm_divide:Div0|lpm_divide_9dm:auto_generated|sign_div_unsign_fnh:divider                       ; work         ;
+;                |alt_u_div_43f:divider|    ; 769 (769)         ; 0 (0)        ; 0                 ; 0          ; 0    ; 0            ; |LAB_1|clk_div:clk_conf|lpm_divide:Div0|lpm_divide_9dm:auto_generated|sign_div_unsign_fnh:divider|alt_u_div_43f:divider ; work         ;
+;       |lpm_divide:Div1|                   ; 307 (0)           ; 0 (0)        ; 0                 ; 0          ; 0    ; 0            ; |LAB_1|clk_div:clk_conf|lpm_divide:Div1                                                                                 ; work         ;
+;          |lpm_divide_3dm:auto_generated|  ; 307 (0)           ; 0 (0)        ; 0                 ; 0          ; 0    ; 0            ; |LAB_1|clk_div:clk_conf|lpm_divide:Div1|lpm_divide_3dm:auto_generated                                                   ; work         ;
+;             |sign_div_unsign_9nh:divider| ; 307 (0)           ; 0 (0)        ; 0                 ; 0          ; 0    ; 0            ; |LAB_1|clk_div:clk_conf|lpm_divide:Div1|lpm_divide_3dm:auto_generated|sign_div_unsign_9nh:divider                       ; work         ;
+;                |alt_u_div_o2f:divider|    ; 307 (307)         ; 0 (0)        ; 0                 ; 0          ; 0    ; 0            ; |LAB_1|clk_div:clk_conf|lpm_divide:Div1|lpm_divide_3dm:auto_generated|sign_div_unsign_9nh:divider|alt_u_div_o2f:divider ; work         ;
+;       |lpm_divide:Div2|                   ; 398 (0)           ; 0 (0)        ; 0                 ; 0          ; 0    ; 0            ; |LAB_1|clk_div:clk_conf|lpm_divide:Div2                                                                                 ; work         ;
+;          |lpm_divide_adm:auto_generated|  ; 398 (0)           ; 0 (0)        ; 0                 ; 0          ; 0    ; 0            ; |LAB_1|clk_div:clk_conf|lpm_divide:Div2|lpm_divide_adm:auto_generated                                                   ; work         ;
+;             |sign_div_unsign_gnh:divider| ; 398 (0)           ; 0 (0)        ; 0                 ; 0          ; 0    ; 0            ; |LAB_1|clk_div:clk_conf|lpm_divide:Div2|lpm_divide_adm:auto_generated|sign_div_unsign_gnh:divider                       ; work         ;
+;                |alt_u_div_53f:divider|    ; 398 (398)         ; 0 (0)        ; 0                 ; 0          ; 0    ; 0            ; |LAB_1|clk_div:clk_conf|lpm_divide:Div2|lpm_divide_adm:auto_generated|sign_div_unsign_gnh:divider|alt_u_div_53f:divider ; work         ;
+;       |lpm_divide:Div3|                   ; 441 (0)           ; 0 (0)        ; 0                 ; 0          ; 0    ; 0            ; |LAB_1|clk_div:clk_conf|lpm_divide:Div3                                                                                 ; work         ;
+;          |lpm_divide_6dm:auto_generated|  ; 441 (0)           ; 0 (0)        ; 0                 ; 0          ; 0    ; 0            ; |LAB_1|clk_div:clk_conf|lpm_divide:Div3|lpm_divide_6dm:auto_generated                                                   ; work         ;
+;             |sign_div_unsign_cnh:divider| ; 441 (0)           ; 0 (0)        ; 0                 ; 0          ; 0    ; 0            ; |LAB_1|clk_div:clk_conf|lpm_divide:Div3|lpm_divide_6dm:auto_generated|sign_div_unsign_cnh:divider                       ; work         ;
+;                |alt_u_div_u2f:divider|    ; 441 (441)         ; 0 (0)        ; 0                 ; 0          ; 0    ; 0            ; |LAB_1|clk_div:clk_conf|lpm_divide:Div3|lpm_divide_6dm:auto_generated|sign_div_unsign_cnh:divider|alt_u_div_u2f:divider ; work         ;
+;    |ecg_wave:ecg_blk|                     ; 65 (65)           ; 23 (23)      ; 0                 ; 0          ; 0    ; 0            ; |LAB_1|ecg_wave:ecg_blk                                                                                                 ; work         ;
+;    |i2c_config:inst_i2c|                  ; 59 (26)           ; 50 (21)      ; 0                 ; 0          ; 0    ; 0            ; |LAB_1|i2c_config:inst_i2c                                                                                              ; work         ;
+;       |i2c_master:control|                ; 33 (33)           ; 29 (29)      ; 0                 ; 0          ; 0    ; 0            ; |LAB_1|i2c_config:inst_i2c|i2c_master:control                                                                           ; work         ;
+;    |mulin_oneout:inst_mux|                ; 34 (34)           ; 0 (0)        ; 0                 ; 0          ; 0    ; 0            ; |LAB_1|mulin_oneout:inst_mux                                                                                            ; work         ;
+;    |noise_wave:noise_blk|                 ; 33 (33)           ; 15 (15)      ; 0                 ; 0          ; 0    ; 0            ; |LAB_1|noise_wave:noise_blk                                                                                             ; work         ;
+;    |piso_converter:inst_piso|             ; 32 (32)           ; 42 (42)      ; 0                 ; 0          ; 0    ; 0            ; |LAB_1|piso_converter:inst_piso                                                                                         ; work         ;
+;    |sawtooth_wave:sawtooth_blk|           ; 56 (56)           ; 16 (16)      ; 0                 ; 0          ; 0    ; 0            ; |LAB_1|sawtooth_wave:sawtooth_blk                                                                                       ; work         ;
+;    |sine_wave:sine_blk|                   ; 61 (61)           ; 16 (16)      ; 0                 ; 0          ; 0    ; 0            ; |LAB_1|sine_wave:sine_blk                                                                                               ; work         ;
+;    |triangle_wave:triangle_blk|           ; 48 (48)           ; 16 (16)      ; 0                 ; 0          ; 0    ; 0            ; |LAB_1|triangle_wave:triangle_blk                                                                                       ; work         ;
++-------------------------------------------+-------------------+--------------+-------------------+------------+------+--------------+-------------------------------------------------------------------------------------------------------------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++-----------------------------------------------------------------------------+
+; Analysis & Synthesis DSP Block Usage Summary                                ;
++---------------------+-------------+---------------------+-------------------+
+; Statistic           ; Number Used ; Available per Block ; Maximum Available ;
++---------------------+-------------+---------------------+-------------------+
+; Independent 18x18   ; 1           ; 2.00                ; --                ;
+; DSP Block           ; 1           ; --                  ; --                ;
+; DSP 18-bit Element  ; 1           ; 2.00                ; --                ;
+; Unsigned Multiplier ; 1           ; --                  ; --                ;
++---------------------+-------------+---------------------+-------------------+
+
+
+Encoding Type:  One-Hot
++----------------------------------------------------------------------------------------------+
+; State Machine - |LAB_1|i2c_config:inst_i2c|control_state                                     ;
++------------------+------------------+------------------+------------------+------------------+
+; Name             ; control_state.11 ; control_state.10 ; control_state.01 ; control_state.00 ;
++------------------+------------------+------------------+------------------+------------------+
+; control_state.00 ; 0                ; 0                ; 0                ; 0                ;
+; control_state.01 ; 0                ; 0                ; 1                ; 1                ;
+; control_state.10 ; 0                ; 1                ; 0                ; 1                ;
+; control_state.11 ; 1                ; 0                ; 0                ; 1                ;
++------------------+------------------+------------------+------------------+------------------+
+
+
++-------------------------------------------------------------+
+; Logic Cells Representing Combinational Loops                ;
++--------------------------------------------------------+----+
+; Logic Cell Name                                        ;    ;
++--------------------------------------------------------+----+
+; mulin_oneout:inst_mux|Mux15~0                          ;    ;
+; mulin_oneout:inst_mux|Mux14~0                          ;    ;
+; mulin_oneout:inst_mux|Mux13~0                          ;    ;
+; mulin_oneout:inst_mux|Mux12~0                          ;    ;
+; mulin_oneout:inst_mux|Mux11~0                          ;    ;
+; mulin_oneout:inst_mux|Mux10~0                          ;    ;
+; mulin_oneout:inst_mux|Mux9~0                           ;    ;
+; mulin_oneout:inst_mux|Mux8~0                           ;    ;
+; mulin_oneout:inst_mux|Mux7~0                           ;    ;
+; mulin_oneout:inst_mux|Mux6~0                           ;    ;
+; mulin_oneout:inst_mux|Mux5~0                           ;    ;
+; mulin_oneout:inst_mux|Mux4~0                           ;    ;
+; mulin_oneout:inst_mux|Mux3~0                           ;    ;
+; mulin_oneout:inst_mux|Mux2~0                           ;    ;
+; mulin_oneout:inst_mux|Mux1~0                           ;    ;
+; mulin_oneout:inst_mux|Mux0~0                           ;    ;
+; Number of logic cells representing combinational loops ; 16 ;
++--------------------------------------------------------+----+
+Note: All cells listed above may not be present at the end of synthesis due to various synthesis optimizations.
+
+
++------------------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                                   ;
++-------------------------------------------------------+----------------------------------------------+
+; Register name                                         ; Reason for Removal                           ;
++-------------------------------------------------------+----------------------------------------------+
+; noise_wave:noise_blk|sig_out[0..7]                    ; Stuck at GND due to stuck port data_in       ;
+; clk_div:clk_conf|clk_counter[0,10,11,13..25]          ; Stuck at GND due to stuck port data_in       ;
+; i2c_config:inst_i2c|i2c_data[8,13..17]                ; Stuck at GND due to stuck port data_in       ;
+; i2c_config:inst_i2c|i2c_data[18]                      ; Stuck at VCC due to stuck port data_in       ;
+; i2c_config:inst_i2c|i2c_data[19]                      ; Stuck at GND due to stuck port data_in       ;
+; i2c_config:inst_i2c|i2c_data[20,21]                   ; Stuck at VCC due to stuck port data_in       ;
+; i2c_config:inst_i2c|i2c_data[22,23]                   ; Stuck at GND due to stuck port data_in       ;
+; i2c_config:inst_i2c|i2c_master:control|data[8,13..17] ; Stuck at GND due to stuck port data_in       ;
+; i2c_config:inst_i2c|i2c_master:control|data[18]       ; Stuck at VCC due to stuck port data_in       ;
+; i2c_config:inst_i2c|i2c_master:control|data[19]       ; Stuck at GND due to stuck port data_in       ;
+; i2c_config:inst_i2c|i2c_master:control|data[20,21]    ; Stuck at VCC due to stuck port data_in       ;
+; i2c_config:inst_i2c|i2c_master:control|data[22,23]    ; Stuck at GND due to stuck port data_in       ;
+; clk_div:clk_conf|clk_counter[5,9]                     ; Merged with clk_div:clk_conf|clk_counter[12] ;
+; sawtooth_wave:sawtooth_blk|addr[0]                    ; Merged with ecg_wave:ecg_blk|addr[0]         ;
+; sine_wave:sine_blk|addr[0]                            ; Merged with ecg_wave:ecg_blk|addr[0]         ;
+; triangle_wave:triangle_blk|addr[0]                    ; Merged with ecg_wave:ecg_blk|addr[0]         ;
+; sawtooth_wave:sawtooth_blk|addr[1]                    ; Merged with ecg_wave:ecg_blk|addr[1]         ;
+; sine_wave:sine_blk|addr[1]                            ; Merged with ecg_wave:ecg_blk|addr[1]         ;
+; triangle_wave:triangle_blk|addr[1]                    ; Merged with ecg_wave:ecg_blk|addr[1]         ;
+; sawtooth_wave:sawtooth_blk|addr[2]                    ; Merged with ecg_wave:ecg_blk|addr[2]         ;
+; sine_wave:sine_blk|addr[2]                            ; Merged with ecg_wave:ecg_blk|addr[2]         ;
+; triangle_wave:triangle_blk|addr[2]                    ; Merged with ecg_wave:ecg_blk|addr[2]         ;
+; sawtooth_wave:sawtooth_blk|addr[3]                    ; Merged with ecg_wave:ecg_blk|addr[3]         ;
+; sine_wave:sine_blk|addr[3]                            ; Merged with ecg_wave:ecg_blk|addr[3]         ;
+; triangle_wave:triangle_blk|addr[3]                    ; Merged with ecg_wave:ecg_blk|addr[3]         ;
+; sawtooth_wave:sawtooth_blk|addr[4]                    ; Merged with ecg_wave:ecg_blk|addr[4]         ;
+; sine_wave:sine_blk|addr[4]                            ; Merged with ecg_wave:ecg_blk|addr[4]         ;
+; triangle_wave:triangle_blk|addr[4]                    ; Merged with ecg_wave:ecg_blk|addr[4]         ;
+; sawtooth_wave:sawtooth_blk|addr[5]                    ; Merged with ecg_wave:ecg_blk|addr[5]         ;
+; sine_wave:sine_blk|addr[5]                            ; Merged with ecg_wave:ecg_blk|addr[5]         ;
+; triangle_wave:triangle_blk|addr[5]                    ; Merged with ecg_wave:ecg_blk|addr[5]         ;
+; sawtooth_wave:sawtooth_blk|addr[6]                    ; Merged with ecg_wave:ecg_blk|addr[6]         ;
+; sine_wave:sine_blk|addr[6]                            ; Merged with ecg_wave:ecg_blk|addr[6]         ;
+; triangle_wave:triangle_blk|addr[6]                    ; Merged with ecg_wave:ecg_blk|addr[6]         ;
+; i2c_config:inst_i2c|control_state~6                   ; Lost fanout                                  ;
+; i2c_config:inst_i2c|control_state~7                   ; Lost fanout                                  ;
+; Total Number of Removed Registers = 73                ;                                              ;
++-------------------------------------------------------+----------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Removed Registers Triggering Further Register Optimizations                                                    ;
++----------------------------------+---------------------------+-------------------------------------------------+
+; Register name                    ; Reason for Removal        ; Registers Removed due to This Register          ;
++----------------------------------+---------------------------+-------------------------------------------------+
+; i2c_config:inst_i2c|i2c_data[8]  ; Stuck at GND              ; i2c_config:inst_i2c|i2c_master:control|data[8]  ;
+;                                  ; due to stuck port data_in ;                                                 ;
+; i2c_config:inst_i2c|i2c_data[13] ; Stuck at GND              ; i2c_config:inst_i2c|i2c_master:control|data[13] ;
+;                                  ; due to stuck port data_in ;                                                 ;
+; i2c_config:inst_i2c|i2c_data[14] ; Stuck at GND              ; i2c_config:inst_i2c|i2c_master:control|data[14] ;
+;                                  ; due to stuck port data_in ;                                                 ;
+; i2c_config:inst_i2c|i2c_data[15] ; Stuck at GND              ; i2c_config:inst_i2c|i2c_master:control|data[15] ;
+;                                  ; due to stuck port data_in ;                                                 ;
+; i2c_config:inst_i2c|i2c_data[16] ; Stuck at GND              ; i2c_config:inst_i2c|i2c_master:control|data[16] ;
+;                                  ; due to stuck port data_in ;                                                 ;
+; i2c_config:inst_i2c|i2c_data[17] ; Stuck at GND              ; i2c_config:inst_i2c|i2c_master:control|data[17] ;
+;                                  ; due to stuck port data_in ;                                                 ;
+; i2c_config:inst_i2c|i2c_data[18] ; Stuck at VCC              ; i2c_config:inst_i2c|i2c_master:control|data[18] ;
+;                                  ; due to stuck port data_in ;                                                 ;
+; i2c_config:inst_i2c|i2c_data[19] ; Stuck at GND              ; i2c_config:inst_i2c|i2c_master:control|data[19] ;
+;                                  ; due to stuck port data_in ;                                                 ;
+; i2c_config:inst_i2c|i2c_data[20] ; Stuck at VCC              ; i2c_config:inst_i2c|i2c_master:control|data[20] ;
+;                                  ; due to stuck port data_in ;                                                 ;
+; i2c_config:inst_i2c|i2c_data[21] ; Stuck at VCC              ; i2c_config:inst_i2c|i2c_master:control|data[21] ;
+;                                  ; due to stuck port data_in ;                                                 ;
+; i2c_config:inst_i2c|i2c_data[22] ; Stuck at GND              ; i2c_config:inst_i2c|i2c_master:control|data[22] ;
+;                                  ; due to stuck port data_in ;                                                 ;
+; i2c_config:inst_i2c|i2c_data[23] ; Stuck at GND              ; i2c_config:inst_i2c|i2c_master:control|data[23] ;
+;                                  ; due to stuck port data_in ;                                                 ;
++----------------------------------+---------------------------+-------------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 224   ;
+; Number of registers using Synchronous Clear  ; 65    ;
+; Number of registers using Synchronous Load   ; 36    ;
+; Number of registers using Asynchronous Clear ; 35    ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 142   ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++-------------------------------------------------------+
+; Inverted Register Statistics                          ;
++---------------------------------------------+---------+
+; Inverted Register                           ; Fan out ;
++---------------------------------------------+---------+
+; clk_div:clk_conf|clk_counter[7]             ; 28      ;
+; clk_div:clk_conf|clk_counter[12]            ; 179     ;
+; clk_div:clk_conf|clk_counter[8]             ; 27      ;
+; i2c_config:inst_i2c|i2c_master:control|sdat ; 3       ;
+; clk_div:clk_conf|clk_counter[3]             ; 25      ;
+; Total number of inverted registers = 5      ;         ;
++---------------------------------------------+---------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                              ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                    ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------------+
+; 3:1                ; 7 bits    ; 14 LEs        ; 14 LEs               ; 0 LEs                  ; Yes        ; |LAB_1|i2c_config:inst_i2c|i2c_master:control|sclk_divider[1] ;
+; 4:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; Yes        ; |LAB_1|i2c_config:inst_i2c|i2c_master:control|stage[4]        ;
+; 16:1               ; 2 bits    ; 20 LEs        ; 14 LEs               ; 6 LEs                  ; Yes        ; |LAB_1|i2c_config:inst_i2c|i2c_data[4]                        ;
+; 5:1                ; 15 bits   ; 45 LEs        ; 0 LEs                ; 45 LEs                 ; Yes        ; |LAB_1|piso_converter:inst_piso|shift_out[11]                 ;
+; 6:1                ; 4 bits    ; 16 LEs        ; 4 LEs                ; 12 LEs                 ; Yes        ; |LAB_1|i2c_config:inst_i2c|lut_index[3]                       ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |LAB_1|i2c_config:inst_i2c|control_state                      ;
+; 8:1                ; 16 bits   ; 80 LEs        ; 64 LEs               ; 16 LEs                 ; No         ; |LAB_1|mulin_oneout:inst_mux|Mux8                             ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------------+
+
+
++------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: i2c_config:inst_i2c ;
++----------------+-------+-----------------------------------------+
+; Parameter Name ; Value ; Type                                    ;
++----------------+-------+-----------------------------------------+
+; LAST_INDEX     ; 1010  ; Unsigned Binary                         ;
++----------------+-------+-----------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: i2c_config:inst_i2c|i2c_master:control ;
++----------------+-------+------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                       ;
++----------------+-------+------------------------------------------------------------+
+; LAST_STAGE     ; 11101 ; Unsigned Binary                                            ;
++----------------+-------+------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: clk_div:clk_conf|lpm_divide:Div0 ;
++------------------------+----------------+-----------------------------------------+
+; Parameter Name         ; Value          ; Type                                    ;
++------------------------+----------------+-----------------------------------------+
+; LPM_WIDTHN             ; 26             ; Untyped                                 ;
+; LPM_WIDTHD             ; 26             ; Untyped                                 ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                                 ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                                 ;
+; LPM_PIPELINE           ; 0              ; Untyped                                 ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                                 ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                 ;
+; CBXI_PARAMETER         ; lpm_divide_9dm ; Untyped                                 ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                 ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                 ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                              ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                            ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                            ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                          ;
++------------------------+----------------+-----------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: clk_div:clk_conf|lpm_divide:Div1 ;
++------------------------+----------------+-----------------------------------------+
+; Parameter Name         ; Value          ; Type                                    ;
++------------------------+----------------+-----------------------------------------+
+; LPM_WIDTHN             ; 26             ; Untyped                                 ;
+; LPM_WIDTHD             ; 20             ; Untyped                                 ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                                 ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                                 ;
+; LPM_PIPELINE           ; 0              ; Untyped                                 ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                                 ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                 ;
+; CBXI_PARAMETER         ; lpm_divide_3dm ; Untyped                                 ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                 ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                 ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                              ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                            ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                            ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                          ;
++------------------------+----------------+-----------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: clk_div:clk_conf|lpm_divide:Div2 ;
++------------------------+----------------+-----------------------------------------+
+; Parameter Name         ; Value          ; Type                                    ;
++------------------------+----------------+-----------------------------------------+
+; LPM_WIDTHN             ; 26             ; Untyped                                 ;
+; LPM_WIDTHD             ; 17             ; Untyped                                 ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                                 ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                                 ;
+; LPM_PIPELINE           ; 0              ; Untyped                                 ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                                 ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                 ;
+; CBXI_PARAMETER         ; lpm_divide_adm ; Untyped                                 ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                 ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                 ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                              ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                            ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                            ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                          ;
++------------------------+----------------+-----------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: clk_div:clk_conf|lpm_divide:Div3 ;
++------------------------+----------------+-----------------------------------------+
+; Parameter Name         ; Value          ; Type                                    ;
++------------------------+----------------+-----------------------------------------+
+; LPM_WIDTHN             ; 26             ; Untyped                                 ;
+; LPM_WIDTHD             ; 14             ; Untyped                                 ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                                 ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                                 ;
+; LPM_PIPELINE           ; 0              ; Untyped                                 ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                                 ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                 ;
+; CBXI_PARAMETER         ; lpm_divide_6dm ; Untyped                                 ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                 ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                 ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                              ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                            ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                            ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                          ;
++------------------------+----------------+-----------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "add_signal:inst_add"                                                                                                                                  ;
++---------+--------+----------+----------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                                                                                            ;
++---------+--------+----------+----------------------------------------------------------------------------------------------------------------------------------------------------+
+; sig_in  ; Input  ; Warning  ; Input port expression (16 bits) is smaller than the input port (24 bits) it drives.  Extra input bit(s) "sig_in[23..16]" will be connected to GND. ;
+; noise   ; Input  ; Warning  ; Input port expression (16 bits) is smaller than the input port (24 bits) it drives.  Extra input bit(s) "noise[23..16]" will be connected to GND.  ;
+; sig_out ; Output ; Warning  ; Output or bidir port (24 bits) is wider than the port expression (16 bits) it drives; bit(s) "sig_out[23..16]" have no fanouts                     ;
++---------+--------+----------+----------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "piso_converter:inst_piso"                                                                     ;
++----------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port           ; Type   ; Severity ; Details                                                                             ;
++----------------+--------+----------+-------------------------------------------------------------------------------------+
+; sample_end     ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; audio_input    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; channel_sel[1] ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; channel_sel[0] ; Input  ; Info     ; Stuck at GND                                                                        ;
++----------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "Hex_display:inst_hexsq"                                                                                                                                                             ;
++----------+-------+----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port     ; Type  ; Severity ; Details                                                                                                                                                                          ;
++----------+-------+----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; name_val ; Input ; Warning  ; Input port expression (3 bits) is wider than the input port (2 bits) it drives.  The 1 most-significant bit(s) in the expression will be dangling if they have no other fanouts. ;
++----------+-------+----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "ecg_wave:ecg_blk"                                                                                                                                                                     ;
++------------+-------+----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port       ; Type  ; Severity ; Details                                                                                                                                                                          ;
++------------+-------+----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; sample_req ; Input ; Warning  ; Input port expression (2 bits) is wider than the input port (1 bits) it drives.  The 1 most-significant bit(s) in the expression will be dangling if they have no other fanouts. ;
++------------+-------+----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "sine_wave:sine_blk"                                                                                                                                                                   ;
++------------+-------+----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port       ; Type  ; Severity ; Details                                                                                                                                                                          ;
++------------+-------+----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; sample_req ; Input ; Warning  ; Input port expression (2 bits) is wider than the input port (1 bits) it drives.  The 1 most-significant bit(s) in the expression will be dangling if they have no other fanouts. ;
++------------+-------+----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "sawtooth_wave:sawtooth_blk"                                                                                                                                                           ;
++------------+-------+----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port       ; Type  ; Severity ; Details                                                                                                                                                                          ;
++------------+-------+----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; sample_req ; Input ; Warning  ; Input port expression (2 bits) is wider than the input port (1 bits) it drives.  The 1 most-significant bit(s) in the expression will be dangling if they have no other fanouts. ;
++------------+-------+----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "triangle_wave:triangle_blk"                                                                                                                                                           ;
++------------+-------+----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port       ; Type  ; Severity ; Details                                                                                                                                                                          ;
++------------+-------+----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; sample_req ; Input ; Warning  ; Input port expression (2 bits) is wider than the input port (1 bits) it drives.  The 1 most-significant bit(s) in the expression will be dangling if they have no other fanouts. ;
++------------+-------+----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "square_wave:square_blk"                                                                                                                                                                ;
++------------+--------+----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port       ; Type   ; Severity ; Details                                                                                                                                                                          ;
++------------+--------+----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; sample_req ; Input  ; Warning  ; Input port expression (2 bits) is wider than the input port (1 bits) it drives.  The 1 most-significant bit(s) in the expression will be dangling if they have no other fanouts. ;
+; sig_out    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed.                                                                                              ;
++------------+--------+----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:07     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit Analysis & Synthesis
+    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+    Info: Processing started: Sun Oct 19 18:48:02 2025
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off LAB_1 -c LAB_1
+Info (20032): Parallel compilation is enabled and will use up to 2 processors
+Info (12021): Found 1 design units, including 1 entities, in source file triangle_wave.v
+    Info (12023): Found entity 1: triangle_wave
+Info (12021): Found 1 design units, including 1 entities, in source file tb_top_wave_1.v
+    Info (12023): Found entity 1: tb_top_wave_1
+Info (12021): Found 1 design units, including 1 entities, in source file square_wave.v
+    Info (12023): Found entity 1: square_wave
+Info (12021): Found 1 design units, including 1 entities, in source file sine_wave.v
+    Info (12023): Found entity 1: sine_wave
+Info (12021): Found 1 design units, including 1 entities, in source file sawtooth_wave.v
+    Info (12023): Found entity 1: sawtooth_wave
+Info (12021): Found 1 design units, including 1 entities, in source file piso_converter.v
+    Info (12023): Found entity 1: piso_converter
+Info (12021): Found 1 design units, including 1 entities, in source file noise_wave.v
+    Info (12023): Found entity 1: noise_wave
+Info (12021): Found 1 design units, including 1 entities, in source file mulin_oneout.v
+    Info (12023): Found entity 1: mulin_oneout
+Info (12021): Found 1 design units, including 1 entities, in source file i2c_master.v
+    Info (12023): Found entity 1: i2c_master
+Info (12021): Found 1 design units, including 1 entities, in source file i2c_config.v
+    Info (12023): Found entity 1: i2c_config
+Info (12021): Found 1 design units, including 1 entities, in source file hex_display.v
+    Info (12023): Found entity 1: Hex_display
+Info (12021): Found 1 design units, including 1 entities, in source file ecg_wave.v
+    Info (12023): Found entity 1: ecg_wave
+Info (12021): Found 1 design units, including 1 entities, in source file clk_div.v
+    Info (12023): Found entity 1: clk_div
+Info (12021): Found 1 design units, including 1 entities, in source file amp_mode.v
+    Info (12023): Found entity 1: amp_mode
+Info (12021): Found 1 design units, including 1 entities, in source file add_signal.v
+    Info (12023): Found entity 1: add_signal
+Info (12021): Found 1 design units, including 1 entities, in source file lab_1.v
+    Info (12023): Found entity 1: LAB_1
+Info (12127): Elaborating entity "LAB_1" for the top level hierarchy
+Info (12128): Elaborating entity "clk_div" for hierarchy "clk_div:clk_conf"
+Warning (10230): Verilog HDL assignment warning at clk_div.v(43): truncated value with size 32 to match size of target (26)
+Warning (10230): Verilog HDL assignment warning at clk_div.v(44): truncated value with size 32 to match size of target (26)
+Warning (10230): Verilog HDL assignment warning at clk_div.v(45): truncated value with size 32 to match size of target (26)
+Warning (10230): Verilog HDL assignment warning at clk_div.v(46): truncated value with size 32 to match size of target (26)
+Warning (10230): Verilog HDL assignment warning at clk_div.v(48): truncated value with size 32 to match size of target (26)
+Warning (10230): Verilog HDL assignment warning at clk_div.v(52): truncated value with size 32 to match size of target (4)
+Warning (10230): Verilog HDL assignment warning at clk_div.v(53): truncated value with size 32 to match size of target (4)
+Warning (10230): Verilog HDL assignment warning at clk_div.v(54): truncated value with size 32 to match size of target (4)
+Info (12128): Elaborating entity "square_wave" for hierarchy "square_wave:square_blk"
+Info (12128): Elaborating entity "triangle_wave" for hierarchy "triangle_wave:triangle_blk"
+Warning (10030): Net "romdata.data_a" at triangle_wave.v(8) has no driver or initial value, using a default initial value '0'
+Warning (10030): Net "romdata.waddr_a" at triangle_wave.v(8) has no driver or initial value, using a default initial value '0'
+Warning (10030): Net "romdata.we_a" at triangle_wave.v(8) has no driver or initial value, using a default initial value '0'
+Info (12128): Elaborating entity "sawtooth_wave" for hierarchy "sawtooth_wave:sawtooth_blk"
+Warning (10030): Net "romdata.data_a" at sawtooth_wave.v(6) has no driver or initial value, using a default initial value '0'
+Warning (10030): Net "romdata.waddr_a" at sawtooth_wave.v(6) has no driver or initial value, using a default initial value '0'
+Warning (10030): Net "romdata.we_a" at sawtooth_wave.v(6) has no driver or initial value, using a default initial value '0'
+Info (12128): Elaborating entity "sine_wave" for hierarchy "sine_wave:sine_blk"
+Warning (10030): Net "romdata.data_a" at sine_wave.v(7) has no driver or initial value, using a default initial value '0'
+Warning (10030): Net "romdata.waddr_a" at sine_wave.v(7) has no driver or initial value, using a default initial value '0'
+Warning (10030): Net "romdata.we_a" at sine_wave.v(7) has no driver or initial value, using a default initial value '0'
+Info (12128): Elaborating entity "ecg_wave" for hierarchy "ecg_wave:ecg_blk"
+Warning (10030): Net "romdata.data_a" at ecg_wave.v(8) has no driver or initial value, using a default initial value '0'
+Warning (10030): Net "romdata.waddr_a" at ecg_wave.v(8) has no driver or initial value, using a default initial value '0'
+Warning (10030): Net "romdata.we_a" at ecg_wave.v(8) has no driver or initial value, using a default initial value '0'
+Info (12128): Elaborating entity "noise_wave" for hierarchy "noise_wave:noise_blk"
+Warning (10030): Net "noise_lut.data_a" at noise_wave.v(6) has no driver or initial value, using a default initial value '0'
+Warning (10030): Net "noise_lut.waddr_a" at noise_wave.v(6) has no driver or initial value, using a default initial value '0'
+Warning (10030): Net "noise_lut.we_a" at noise_wave.v(6) has no driver or initial value, using a default initial value '0'
+Info (12128): Elaborating entity "Hex_display" for hierarchy "Hex_display:inst_hexsq"
+Info (12128): Elaborating entity "i2c_config" for hierarchy "i2c_config:inst_i2c"
+Info (10264): Verilog HDL Case Statement information at i2c_config.v(58): all case item expressions in this case statement are onehot
+Info (12128): Elaborating entity "i2c_master" for hierarchy "i2c_config:inst_i2c|i2c_master:control"
+Info (12128): Elaborating entity "mulin_oneout" for hierarchy "mulin_oneout:inst_mux"
+Info (12128): Elaborating entity "piso_converter" for hierarchy "piso_converter:inst_piso"
+Info (12128): Elaborating entity "amp_mode" for hierarchy "amp_mode:inst_amp"
+Warning (10230): Verilog HDL assignment warning at amp_mode.v(22): truncated value with size 32 to match size of target (8)
+Info (12128): Elaborating entity "add_signal" for hierarchy "add_signal:inst_add"
+Info (276014): Found 5 instances of uninferred RAM logic
+    Info (276004): RAM logic "noise_wave:noise_blk|noise_lut" is uninferred due to inappropriate RAM size
+    Info (276004): RAM logic "ecg_wave:ecg_blk|romdata" is uninferred due to inappropriate RAM size
+    Info (276004): RAM logic "sine_wave:sine_blk|romdata" is uninferred due to inappropriate RAM size
+    Info (276004): RAM logic "sawtooth_wave:sawtooth_blk|romdata" is uninferred due to inappropriate RAM size
+    Info (276004): RAM logic "triangle_wave:triangle_blk|romdata" is uninferred due to inappropriate RAM size
+Critical Warning (127005): Memory depth (128) in the design file differs from memory depth (100) in the Memory Initialization File "E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/db/LAB_1.ram0_noise_wave_9a686d7a.hdl.mif" -- setting initial value for remaining addresses to 0
+Critical Warning (127005): Memory depth (128) in the design file differs from memory depth (100) in the Memory Initialization File "E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/db/LAB_1.ram0_ecg_wave_61cccd76.hdl.mif" -- setting initial value for remaining addresses to 0
+Critical Warning (127005): Memory depth (128) in the design file differs from memory depth (100) in the Memory Initialization File "E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/db/LAB_1.ram0_sine_wave_da43d5da.hdl.mif" -- setting initial value for remaining addresses to 0
+Critical Warning (127005): Memory depth (128) in the design file differs from memory depth (100) in the Memory Initialization File "E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/db/LAB_1.ram0_sawtooth_wave_3174c92a.hdl.mif" -- setting initial value for remaining addresses to 0
+Critical Warning (127005): Memory depth (128) in the design file differs from memory depth (100) in the Memory Initialization File "E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/db/LAB_1.ram0_triangle_wave_d9c137be.hdl.mif" -- setting initial value for remaining addresses to 0
+Info (278001): Inferred 4 megafunctions from design logic
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "clk_div:clk_conf|Div0"
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "clk_div:clk_conf|Div1"
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "clk_div:clk_conf|Div2"
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "clk_div:clk_conf|Div3"
+Info (12130): Elaborated megafunction instantiation "clk_div:clk_conf|lpm_divide:Div0"
+Info (12133): Instantiated megafunction "clk_div:clk_conf|lpm_divide:Div0" with the following parameter:
+    Info (12134): Parameter "LPM_WIDTHN" = "26"
+    Info (12134): Parameter "LPM_WIDTHD" = "26"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_9dm.tdf
+    Info (12023): Found entity 1: lpm_divide_9dm
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_fnh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_fnh
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_43f.tdf
+    Info (12023): Found entity 1: alt_u_div_43f
+Info (12130): Elaborated megafunction instantiation "clk_div:clk_conf|lpm_divide:Div1"
+Info (12133): Instantiated megafunction "clk_div:clk_conf|lpm_divide:Div1" with the following parameter:
+    Info (12134): Parameter "LPM_WIDTHN" = "26"
+    Info (12134): Parameter "LPM_WIDTHD" = "20"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_3dm.tdf
+    Info (12023): Found entity 1: lpm_divide_3dm
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_9nh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_9nh
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_o2f.tdf
+    Info (12023): Found entity 1: alt_u_div_o2f
+Info (12130): Elaborated megafunction instantiation "clk_div:clk_conf|lpm_divide:Div2"
+Info (12133): Instantiated megafunction "clk_div:clk_conf|lpm_divide:Div2" with the following parameter:
+    Info (12134): Parameter "LPM_WIDTHN" = "26"
+    Info (12134): Parameter "LPM_WIDTHD" = "17"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_adm.tdf
+    Info (12023): Found entity 1: lpm_divide_adm
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_gnh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_gnh
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_53f.tdf
+    Info (12023): Found entity 1: alt_u_div_53f
+Info (12130): Elaborated megafunction instantiation "clk_div:clk_conf|lpm_divide:Div3"
+Info (12133): Instantiated megafunction "clk_div:clk_conf|lpm_divide:Div3" with the following parameter:
+    Info (12134): Parameter "LPM_WIDTHN" = "26"
+    Info (12134): Parameter "LPM_WIDTHD" = "14"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_6dm.tdf
+    Info (12023): Found entity 1: lpm_divide_6dm
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_cnh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_cnh
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_u2f.tdf
+    Info (12023): Found entity 1: alt_u_div_u2f
+Warning (12241): 7 hierarchies have connectivity warnings - see the Connectivity Checks report folder
+Warning (13034): The following nodes have both tri-state and non-tri-state drivers
+    Warning (13035): Inserted always-enabled tri-state buffer between "AUD_ADCLRCK" and its non-tri-state driver.
+    Warning (13035): Inserted always-enabled tri-state buffer between "AUD_DACLRCK" and its non-tri-state driver.
+    Warning (13035): Inserted always-enabled tri-state buffer between "AUD_BCLK" and its non-tri-state driver.
+Warning (13009): TRI or OPNDRN buffers permanently enabled
+    Warning (13010): Node "AUD_ADCLRCK~synth"
+    Warning (13010): Node "AUD_DACLRCK~synth"
+    Warning (13010): Node "AUD_BCLK~synth"
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "HEX5[0]" is stuck at GND
+    Warning (13410): Pin "HEX5[2]" is stuck at GND
+    Warning (13410): Pin "HEX5[4]" is stuck at VCC
+    Warning (13410): Pin "HEX4[3]" is stuck at VCC
+Info (286030): Timing-Driven Synthesis is running
+Info (17049): 2 registers lost all their fanouts during netlist optimizations.
+Info (144001): Generated suppressed messages file E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/output_files/LAB_1.map.smsg
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Warning (21074): Design contains 1 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "AUD_ADCDAT"
+Info (21057): Implemented 2544 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 12 input pins
+    Info (21059): Implemented 67 output pins
+    Info (21060): Implemented 4 bidirectional pins
+    Info (21061): Implemented 2460 logic cells
+    Info (21062): Implemented 1 DSP elements
+Info: Quartus II 64-Bit Analysis & Synthesis was successful. 0 errors, 45 warnings
+    Info: Peak virtual memory: 4709 megabytes
+    Info: Processing ended: Sun Oct 19 18:48:11 2025
+    Info: Elapsed time: 00:00:09
+    Info: Total CPU time (on all processors): 00:00:08
+
+
++------------------------------------------+
+; Analysis & Synthesis Suppressed Messages ;
++------------------------------------------+
+The suppressed messages can be found in E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/output_files/LAB_1.map.smsg.
+
+

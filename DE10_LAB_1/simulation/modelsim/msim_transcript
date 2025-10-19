@@ -1,0 +1,117 @@
+# vsim +altera -do LAB_1_run_msim_rtl_verilog.do -l msim_transcript -gui work.tb_top_wave_1 
+# Loading work.tb_top_wave_1
+# ** Error: (vsim-3033) E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/tb_top_wave_1.v(57): Instantiation of 'top_wave' failed. The design unit was not found.
+# 
+#         Region: /tb_top_wave_1
+#         Searched libraries:
+#             E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/simulation/modelsim/work
+# Error loading design
+# Compile of add_signal.v was successful.
+# Compile of amp_mode.v was successful.
+# Compile of clk_div.v was successful.
+# Compile of ecg_wave.v was successful.
+# Compile of Hex_display.v was successful.
+# Compile of i2c_config.v was successful.
+# Compile of i2c_master.v was successful.
+# Compile of mulin_oneout.v was successful.
+# Compile of noise_wave.v was successful.
+# Compile of piso_converter.v was successful.
+# Compile of sawtooth_wave.v was successful.
+# Compile of sine_wave.v was successful.
+# Compile of square_wave.v was successful.
+# Compile of tb_top_wave_1.v failed with 1 errors.
+# Compile of top_wave.v was successful.
+# Compile of triangle_wave.v was successful.
+# 16 compiles, 1 failed with 1 error. 
+# Compile of add_signal.v was successful.
+# Compile of amp_mode.v was successful.
+# Compile of clk_div.v was successful.
+# Compile of ecg_wave.v was successful.
+# Compile of Hex_display.v was successful.
+# Compile of i2c_config.v was successful.
+# Compile of i2c_master.v was successful.
+# Compile of mulin_oneout.v was successful.
+# Compile of noise_wave.v was successful.
+# Compile of piso_converter.v was successful.
+# Compile of sawtooth_wave.v was successful.
+# Compile of sine_wave.v was successful.
+# Compile of square_wave.v was successful.
+# Compile of tb_top_wave_1.v was successful.
+# Compile of top_wave.v was successful.
+# Compile of triangle_wave.v was successful.
+# 16 compiles, 0 failed with no errors. 
+vsim +altera -do LAB_1_run_msim_rtl_verilog.do -l msim_transcript -gui work.tb_top_wave_1
+# vsim +altera -do LAB_1_run_msim_rtl_verilog.do -l msim_transcript -gui work.tb_top_wave_1 
+# Loading work.tb_top_wave_1
+# ** Error: (vsim-3033) E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/tb_top_wave_1.v(57): Instantiation of 'top_wave' failed. The design unit was not found.
+# 
+#         Region: /tb_top_wave_1
+#         Searched libraries:
+#             E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/simulation/modelsim/work
+# Error loading design
+# Compile of add_signal.v was successful.
+# Compile of amp_mode.v was successful.
+# Compile of clk_div.v was successful.
+# Compile of ecg_wave.v was successful.
+# Compile of Hex_display.v was successful.
+# Compile of i2c_config.v was successful.
+# Compile of i2c_master.v was successful.
+# Compile of mulin_oneout.v was successful.
+# Compile of noise_wave.v was successful.
+# Compile of piso_converter.v was successful.
+# Compile of sawtooth_wave.v was successful.
+# Compile of sine_wave.v was successful.
+# Compile of square_wave.v was successful.
+# Compile of tb_top_wave_1.v was successful.
+# Compile of top_wave.v was successful.
+# Compile of triangle_wave.v was successful.
+# 16 compiles, 0 failed with no errors. 
+vsim +altera -do LAB_1_run_msim_rtl_verilog.do -l msim_transcript -gui work.tb_top_wave_1
+# vsim +altera -do LAB_1_run_msim_rtl_verilog.do -l msim_transcript -gui work.tb_top_wave_1 
+# Loading work.tb_top_wave_1
+# Loading work.LAB_1
+# Loading work.clk_div
+# Loading work.square_wave
+# Loading work.triangle_wave
+# Loading work.sawtooth_wave
+# Loading work.sine_wave
+# Loading work.ecg_wave
+# Loading work.noise_wave
+# Loading work.Hex_display
+# Loading work.i2c_config
+# Loading work.i2c_master
+# Loading work.mulin_oneout
+# Loading work.piso_converter
+# Loading work.amp_mode
+# Loading work.add_signal
+# ** Error: (vsim-3043) E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/tb_top_wave_1.v(102): Unresolved reference to 'tb_LAB_1'.
+# 
+#         Region: /tb_top_wave_1
+# ** Warning: (vsim-3015) E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/top_wave.v(62): [PCDPC] - Port size (1 or 1) does not match connection size (2) for port 'sample_req'. The port definition is at: E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/square_wave.v(3).
+# 
+#         Region: /tb_top_wave_1/dut/square_blk
+# ** Warning: (vsim-3015) E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/top_wave.v(63): [PCDPC] - Port size (1 or 1) does not match connection size (2) for port 'sample_req'. The port definition is at: E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/triangle_wave.v(3).
+# 
+#         Region: /tb_top_wave_1/dut/triangle_blk
+# ** Warning: (vsim-3015) E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/top_wave.v(64): [PCDPC] - Port size (1 or 1) does not match connection size (2) for port 'sample_req'. The port definition is at: E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/sawtooth_wave.v(3).
+# 
+#         Region: /tb_top_wave_1/dut/sawtooth_blk
+# ** Warning: (vsim-3015) E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/top_wave.v(65): [PCDPC] - Port size (1 or 1) does not match connection size (2) for port 'sample_req'. The port definition is at: E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/sine_wave.v(3).
+# 
+#         Region: /tb_top_wave_1/dut/sine_blk
+# ** Warning: (vsim-3015) E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/top_wave.v(66): [PCDPC] - Port size (1 or 1) does not match connection size (2) for port 'sample_req'. The port definition is at: E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/ecg_wave.v(3).
+# 
+#         Region: /tb_top_wave_1/dut/ecg_blk
+# ** Warning: (vsim-3015) E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/top_wave.v(81): [PCDPC] - Port size (2 or 2) does not match connection size (3) for port 'name_val'. The port definition is at: E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/Hex_display.v(2).
+# 
+#         Region: /tb_top_wave_1/dut/inst_hexsq
+# ** Warning: (vsim-3015) E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/top_wave.v(130): [PCDPC] - Port size (24 or 24) does not match connection size (16) for port 'sig_in'. The port definition is at: E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/add_signal.v(3).
+# 
+#         Region: /tb_top_wave_1/dut/inst_add
+# ** Warning: (vsim-3015) E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/top_wave.v(130): [PCDPC] - Port size (24 or 24) does not match connection size (16) for port 'noise'. The port definition is at: E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/add_signal.v(4).
+# 
+#         Region: /tb_top_wave_1/dut/inst_add
+# ** Warning: (vsim-3015) E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/top_wave.v(130): [PCDPC] - Port size (24 or 24) does not match connection size (16) for port 'sig_out'. The port definition is at: E:/Hais_files/hk_251/DSP_FPGA/Lab_content/DE10_LAB_1/add_signal.v(5).
+# 
+#         Region: /tb_top_wave_1/dut/inst_add
+# Error loading design

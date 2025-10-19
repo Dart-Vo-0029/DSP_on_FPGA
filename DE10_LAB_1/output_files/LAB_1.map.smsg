@@ -1,0 +1,2 @@
+Warning (10268): Verilog HDL information at i2c_master.v(36): always construct contains both blocking and non-blocking assignments
+Warning (10268): Verilog HDL information at clk_div.v(27): always construct contains both blocking and non-blocking assignments
